@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>CASBLOCK VJ · Live Deck</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="desk">
+    <header>
+      <div class="wrap row">
+        <div class="word"><strong>CASBLOCK</strong>&nbsp;VJ</div>
+        <div class="row right">
+          <button id="tv" class="minor"><i data-i="tv"></i><span>TV ekraan</span></button>
+          <button id="connect" class="primary"><i data-i="cast"></i><span id="connection">Ühenda TV</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="library">
+        <div class="heading">
+          <h1>Visuaalid (60 FPS HD)</h1>
+          <div class="row" id="filters">
+            <button data-g="0" class="selected">Kõik</button>
+            <button data-g="1">Laser &amp; Tunnel</button>
+            <button data-g="2">Energia</button>
+            <button data-g="3">Atmosfäär</button>
+            <button data-g="4"><i data-i="star"></i></button>
+            <button id="auto"><span class="switch"></span><span>Auto</span></button>
+          </div>
+        </div>
+        <div id="clips"></div>
+        <p id="empty" hidden>Lemmikuid pole veel lisatud.</p>
+      </section>
+
+      <section class="mix">
+        <div class="heading">
+          <h2>Väljund</h2>
+          <span id="remaining" style="color:#c5afff;font-weight:700;font-size:.9rem">10–20 Hz · Lainetus</span>
+        </div>
+        <div class="card">
+          <div id="frame">
+            <div id="out">
+              <canvas id="vjCanvas"></canvas>
+              <div id="tint"></div>
+              <div id="cover"></div>
+              <div id="flash"></div>
+            </div>
+            <div id="badge"><b></b><span id="info">Mängib</span></div>
+            <button id="expand" class="icon" aria-label="Täisekraan"><i data-i="full"></i></button>
+          </div>
+          <div id="transport" class="row">
+            <strong id="current">Tunnel</strong>
+            <div class="row">
+              <button id="prev" class="icon" aria-label="Eelmine"><i data-i="prev"></i></button>
+              <button id="pause" aria-label="Paus"><i data-i="pause"></i></button>
+              <button id="next" class="icon" aria-label="Järgmine"><i data-i="next"></i></button>
+            </div>
+            <span id="time">60 FPS</span>
+          </div>
+        </div>
+
+        <div class="card fx">
+          <label><i data-i="sun"></i><span>Heledus</span><input id="light" type="range" min="0" max="100" value="100"><output id="lv">100%</output></label>
+          <label><i data-i="speed"></i><span>Kiirus</span><input id="speed" type="range" min="50" max="200" value="100"><output id="sv">1.00×</output></label>
+          <div class="swatches"><i data-i="palette"></i><span>Värv</span><div id="colors" class="row"></div></div>
+          <div class="swatches"><i data-i="bolt"></i><span>Strobo</span><div id="flashes" class="row"></div></div>
+          <div id="pulseModes">
+            <button id="classic" class="on">10–20 Hz · Lainetus</button>
+            <button id="chroma">20 Hz · Turbo</button>
+          </div>
+        </div>
+
+        <div class="strip">
+          <div class="tempo">
+            <button id="less" aria-label="Vähem">−</button>
+            <div><input id="bpm" type="number" min="60" max="200" value="174"><small>BPM</small></div>
+            <button id="more" aria-label="Rohkem">+</button>
+          </div>
+          <button id="strobe"><i data-i="bolt"></i><span>STROBO</span></button>
+          <button id="black"><i data-i="power"></i><span>BLACKOUT</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="screen" hidden>
+    <div id="pairing">
+      <h1>Ava puldi arvutis see leht</h1>
+      <p>Vajuta <b>Ühenda TV</b> ja sisesta kood:</p>
+      <div id="pin">··· ···</div>
+      <p id="pairStatus">Loon ühendust…</p>
+    </div>
+    <button id="exitTV" class="minor" style="position:fixed;top:16px;right:16px;z-index:20;opacity:.4">Välju TV-st</button>
+  </div>
+
+  <div id="shade" hidden>
+    <section>
+      <h2 id="modalTitle">Ühenda TV</h2>
+      <button id="close" class="icon"><i data-i="x"></i></button>
+      <form id="pairForm" hidden>
+        <p>Ava LED-paneeli arvutis see sama leht ja vajuta <b>TV ekraan</b>. Sisesta ekraanil olev 6-kohaline kood:</p>
+        <input id="code" inputmode="numeric" autocomplete="off" placeholder="000000">
+        <div id="err"></div>
+        <button id="join" class="primary" type="submit">Ühenda</button>
+      </form>
+      <div id="manage" hidden>
+        <p id="stateText">Ühendatud.</p>
+        <button id="leave" class="minor">Katkesta ühendus</button>
+      </div>
+    </section>
+  </div>
+  <div id="toast" hidden></div>
+  <script src="/deck.js"></script>
+</body>
+</html>
