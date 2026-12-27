@@ -1,117 +1,83 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>CASBLOCK VJ · Live Deck</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CASBLOCK VJ · Live Deck</title>
+<style>
+*{box-sizing:border-box}html{background:#0b0b10;color:#f6f5fa;--muted:#aaa9b9;--lav:#ab92ff;--edge:#303039;--panel:#18181f;--pad:clamp(16px,3vw,54px);color-scheme:dark}body{margin:0;font:1rem system-ui,-apple-system,Arial,sans-serif;overscroll-behavior:none}button,input{font:inherit;color:inherit;border:none;outline-offset:3px}button{background:none;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-weight:700;font-size:.9375rem;border-radius:10px;padding:0 16px;height:44px;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent;user-select:none}button:active{transform:scale(.97)}button:disabled{opacity:.55}i,svg{display:block;width:20px;height:20px;flex-shrink:0}[hidden]{display:none!important}.wrap{max-width:1536px;margin:auto;padding:0 var(--pad)}.row,.word,.heading,.fx label,.swatches,.strip,.tempo{display:flex;align-items:center}.row,.heading{justify-content:space-between}.right{gap:12px}.word{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}.word strong{color:var(--lav)}header{background:#101015;border-bottom:1px solid #25252e}header .wrap{height:76px}.primary{background:#a78bff;color:#120c22}.primary.connected{background:#204336;color:#77f2bd}.minor,.tempo{background:var(--panel);border:1px solid #373740}.icon{width:42px;padding:0;color:#e3e1ef}
+main.wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,2.4vw,40px);padding-top:24px;padding-bottom:24px}.library,.mix{min-width:0}h1,h2{font-size:1.35rem;font-weight:700;margin:0}.heading{height:44px;margin-bottom:16px}#filters{gap:4px}#filters button,#auto{height:38px;color:#b9b8c5;font-size:.875rem;padding:0 12px;border-radius:9px}#filters .selected{background:#302747;color:#c5afff}#clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(135deg,#1d1b29,#12121a);aspect-ratio:1.55;border:1px solid #ffffff14}.tile .pick{width:100%;height:100%;padding:0;display:block;text-align:left}.tile.active{border-color:var(--lav);box-shadow:0 0 18px #956bff2e}.num,.name,.fav{position:absolute;z-index:1}.num{left:12px;top:12px;font-weight:700;font-size:.8rem;background:#090914b8;border:1px solid #ffffff21;border-radius:6px;padding:3px 7px}.active .num{background:var(--lav);color:#110f23}.name{bottom:13px;left:15px;font-size:1.05rem;font-weight:700}.fav{right:2px;top:2px;width:40px;height:40px;padding:0;color:#fff}.fav.yes svg{fill:#fff}
+#auto{padding:0 10px 0 8px;gap:9px}.switch{width:36px;border-radius:20px;background:#3e3d4b;padding:3px}.switch:before{content:'';display:block;width:14px;height:14px;border-radius:50%;background:#fafafa;transition:transform .18s}#auto.on .switch{background:#8c6cef}#auto.on .switch:before{transform:translateX(16px)}.card{background:var(--panel);border:1px solid var(--edge);border-radius:15px;overflow:hidden}#frame{position:relative;background:black;aspect-ratio:16/9}#out,#vjCanvas,#tint,#cover,#flash{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}#out{background:black;overflow:hidden}#vjCanvas{display:block}#cover{background:black;opacity:0}#flash{background:white;opacity:0}#tint{mix-blend-mode:color;opacity:0}#badge,#expand{position:absolute;background:#06060b9c;border:1px solid #ffffff21;border-radius:7px;top:14px}#badge{display:flex;gap:7px;align-items:center;left:14px;padding:6px 10px;font-size:.8125rem;font-weight:700}#badge b{width:7px;height:7px;border-radius:50%;background:#5ef0b4}#badge.off b{background:#ff837d}#expand{right:14px;width:36px;height:36px}#transport{padding:5px 16px;min-height:58px}#transport>strong,#time{width:28%}#time{text-align:right;font-size:.875rem;color:#bdbbc8}#pause{background:#f4f3fc;color:#16161a;border-radius:50%;width:38px;height:38px;margin:0 8px}#pause svg{fill:currentColor}
+.fx{margin:16px 0;padding:12px 20px}.fx label,.swatches{font-size:.9375rem;font-weight:700;gap:10px;min-height:48px}input[type=range]{appearance:none;-webkit-appearance:none;flex:1;height:36px;margin:0 0 0 10px;background:linear-gradient(to right,#a98aff var(--pct,100%),#3d3b49 var(--pct,100%)) center/100% 5px no-repeat;cursor:pointer}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:white}output{color:#d7cafa;min-width:54px;text-align:right}#colors,#flashes{margin-left:auto;width:calc(100% - 104px)}#colors button,#flashes button{width:calc(100% / 9);max-width:38px;min-width:0;height:40px;padding:0}#colors span,#flashes span{width:23px;height:23px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #ffffff29}#colors .on span,#flashes .on span{box-shadow:0 0 0 3px #17171e,0 0 0 5px #fff}#colors button:first-child span{background:conic-gradient(#ff6576,#ffd05b,#59efab,#4aafff,#b174ff,#ff6576)}
+#pulseModes{display:flex;padding:3px;gap:4px;background:#101016;border:1px solid #30303b;border-radius:11px;margin:8px 0 4px}#pulseModes button{flex:1;padding:0 6px;font-size:.9rem;height:38px;color:#c0bdcc;border-radius:8px}#pulseModes button.on{color:#e2d9ff;background:#392c57;box-shadow:inset 0 0 0 1px #685090}
+.strip{gap:12px}.strip>button,.tempo{height:66px;border-radius:13px;flex:1;font-size:1.05rem}.tempo{justify-content:space-between}.tempo button{padding:0;width:36px;color:#ccc8d9;height:100%;font-size:1.4rem}.tempo div{display:grid;text-align:center}.tempo input{text-align:center;font-size:1.3rem;font-weight:700;background:none;width:48px;padding:0}.tempo small{color:#a7a4b7;font-size:.75rem}#strobe{color:#d5c6ff;background:#312749;border:1px solid #59467e}#strobe.on{background:#e2d6ff;color:#1a102a;border-color:#fff;box-shadow:0 0 24px #a78bff66}#black{background:#28191f;border:1px solid #673240;color:#ff8897}#black.on{background:#fd5a6e;color:#190811}
+#shade,#screen,.big #out{position:fixed;inset:0;z-index:10;background:#000d;display:flex;align-items:center;justify-content:center}#shade section{position:relative;background:#1a1922;border:1px solid #373544;border-radius:18px;padding:28px;width:min(440px,94vw)}#close{position:absolute;top:15px;right:15px}#code{background:#0f0f15;text-align:center;font-size:2rem;width:100%;border:1px solid #4f4a61;letter-spacing:.19em;padding:12px;border-radius:10px;margin:10px 0}#err{color:#ff93a1;padding-bottom:8px}#shade .primary,#leave{width:100%}#screen{background:#000;text-align:center}#pin{font-size:8vw;letter-spacing:.09em;color:#baa6ff;font-weight:700}#screen #out{position:absolute}#toast{position:fixed;z-index:15;bottom:6%;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;background:#262531;border:1px solid #444252}.big #out{background:black;pointer-events:auto;cursor:zoom-out}
+@media(max-width:860px){main.wrap{display:flex;flex-direction:column-reverse}}
+</style>
 </head>
 <body>
-  <div id="desk">
-    <header>
-      <div class="wrap row">
-        <div class="word"><strong>CASBLOCK</strong>&nbsp;VJ</div>
-        <div class="row right">
-          <button id="tv" class="minor"><i data-i="tv"></i><span>TV ekraan</span></button>
-          <button id="connect" class="primary"><i data-i="cast"></i><span id="connection">Ühenda TV</span></button>
-        </div>
+<div id="desk">
+  <header>
+    <div class="wrap row">
+      <div class="word"><strong>CASBLOCK</strong>&nbsp;VJ</div>
+      <div class="row right">
+        <button id="tv" class="minor"><i data-i="tv"></i><span>TV ekraan</span></button>
+        <button id="connect" class="primary"><i data-i="cast"></i><span id="connection">Ühenda TV</span></button>
       </div>
-    </header>
-    <main class="wrap">
-      <section class="library">
-        <div class="heading">
-          <h1>Visuaalid (60 FPS HD)</h1>
-          <div class="row" id="filters">
-            <button data-g="0" class="selected">Kõik</button>
-            <button data-g="1">Laser &amp; Tunnel</button>
-            <button data-g="2">Energia</button>
-            <button data-g="3">Atmosfäär</button>
-            <button data-g="4"><i data-i="star"></i></button>
-            <button id="auto"><span class="switch"></span><span>Auto</span></button>
-          </div>
-        </div>
-        <div id="clips"></div>
-        <p id="empty" hidden>Lemmikuid pole veel lisatud.</p>
-      </section>
-
-      <section class="mix">
-        <div class="heading">
-          <h2>Väljund</h2>
-          <span id="remaining" style="color:#c5afff;font-weight:700;font-size:.9rem">10–20 Hz · Lainetus</span>
-        </div>
-        <div class="card">
-          <div id="frame">
-            <div id="out">
-              <canvas id="vjCanvas"></canvas>
-              <div id="tint"></div>
-              <div id="cover"></div>
-              <div id="flash"></div>
-            </div>
-            <div id="badge"><b></b><span id="info">Mängib</span></div>
-            <button id="expand" class="icon" aria-label="Täisekraan"><i data-i="full"></i></button>
-          </div>
-          <div id="transport" class="row">
-            <strong id="current">Tunnel</strong>
-            <div class="row">
-              <button id="prev" class="icon" aria-label="Eelmine"><i data-i="prev"></i></button>
-              <button id="pause" aria-label="Paus"><i data-i="pause"></i></button>
-              <button id="next" class="icon" aria-label="Järgmine"><i data-i="next"></i></button>
-            </div>
-            <span id="time">60 FPS</span>
-          </div>
-        </div>
-
-        <div class="card fx">
-          <label><i data-i="sun"></i><span>Heledus</span><input id="light" type="range" min="0" max="100" value="100"><output id="lv">100%</output></label>
-          <label><i data-i="speed"></i><span>Kiirus</span><input id="speed" type="range" min="50" max="200" value="100"><output id="sv">1.00×</output></label>
-          <div class="swatches"><i data-i="palette"></i><span>Värv</span><div id="colors" class="row"></div></div>
-          <div class="swatches"><i data-i="bolt"></i><span>Strobo</span><div id="flashes" class="row"></div></div>
-          <div id="pulseModes">
-            <button id="classic" class="on">10–20 Hz · Lainetus</button>
-            <button id="chroma">20 Hz · Turbo</button>
-          </div>
-        </div>
-
-        <div class="strip">
-          <div class="tempo">
-            <button id="less" aria-label="Vähem">−</button>
-            <div><input id="bpm" type="number" min="60" max="200" value="174"><small>BPM</small></div>
-            <button id="more" aria-label="Rohkem">+</button>
-          </div>
-          <button id="strobe"><i data-i="bolt"></i><span>STROBO</span></button>
-          <button id="black"><i data-i="power"></i><span>BLACKOUT</span></button>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="screen" hidden>
-    <div id="pairing">
-      <h1>Ava puldi arvutis see leht</h1>
-      <p>Vajuta <b>Ühenda TV</b> ja sisesta kood:</p>
-      <div id="pin">··· ···</div>
-      <p id="pairStatus">Loon ühendust…</p>
     </div>
-    <button id="exitTV" class="minor" style="position:fixed;top:16px;right:16px;z-index:20;opacity:.4">Välju TV-st</button>
-  </div>
-
-  <div id="shade" hidden>
-    <section>
-      <h2 id="modalTitle">Ühenda TV</h2>
-      <button id="close" class="icon"><i data-i="x"></i></button>
-      <form id="pairForm" hidden>
-        <p>Ava LED-paneeli arvutis see sama leht ja vajuta <b>TV ekraan</b>. Sisesta ekraanil olev 6-kohaline kood:</p>
-        <input id="code" inputmode="numeric" autocomplete="off" placeholder="000000">
-        <div id="err"></div>
-        <button id="join" class="primary" type="submit">Ühenda</button>
-      </form>
-      <div id="manage" hidden>
-        <p id="stateText">Ühendatud.</p>
-        <button id="leave" class="minor">Katkesta ühendus</button>
+  </header>
+  <main class="wrap">
+    <section class="library">
+      <div class="heading">
+        <h1>Visuaalid (60 FPS HD)</h1>
+        <div class="row" id="filters">
+          <button data-g="0" class="selected">Kõik</button>
+          <button data-g="1">Laser &amp; Tunnel</button>
+          <button data-g="2">Energia</button>
+          <button data-g="3">Atmosfäär</button>
+          <button data-g="4"><i data-i="star"></i></button>
+          <button id="auto"><span class="switch"></span><span>Auto</span></button>
+        </div>
       </div>
+      <div id="clips"></div>
+      <p id="empty" hidden>Lemmikuid pole veel lisatud.</p>
     </section>
-  </div>
-  <div id="toast" hidden></div>
-  <script src="/deck.js"></script>
-</body>
-</html>
+
+    <section class="mix">
+      <div class="heading">
+        <h2>Väljund</h2>
+        <span id="remaining" style="color:#c5afff;font-weight:700;font-size:.9rem">10–20 Hz · Lainetus</span>
+      </div>
+      <div class="card">
+        <div id="frame">
+          <div id="out">
+            <canvas id="vjCanvas"></canvas>
+            <div id="tint"></div>
+            <div id="cover"></div>
+            <div id="flash"></div>
+          </div>
+          <div id="badge"><b></b><span id="info">Mängib</span></div>
+          <button id="expand" class="icon" aria-label="Täisekraan"><i data-i="full"></i></button>
+        </div>
+        <div id="transport" class="row">
+          <strong id="current">Warp Tunnel</strong>
+          <div class="row">
+            <button id="prev" class="icon" aria-label="Eelmine"><i data-i="prev"></i></button>
+            <button id="pause" aria-label="Paus"><i data-i="pause"></i></button>
+            <button id="next" class="icon" aria-label="Järgmine"><i data-i="next"></i></button>
+          </div>
+          <span id="time">60 FPS</span>
+        </div>
+      </div>
+
+      <div class="card fx">
+        <label><i data-i="sun"></i><span>Heledus</span><input id="light" type="range" min="0" max="100" value="100"><output id="lv">100%</output></label>
+        <label><i data-i="speed"></i><span>Kiirus</span><input id="speed" type="range" min="50" max="200" value="100"><output id="sv">1.00×</output></label>
+        <div class="swatches"><i data-i="palette"></i><span>Värv</span><div id="colors" class="row"></div></div>
+        <div class="swatches"><i data-i="bolt"></i><span>Strobo</span><div id="flashes" class="row"></div></div>
+        <div id="pulseModes">
+          <button id="classic" class="on">10–20 Hz · Lainetus</button>
+          <button id="chroma">20 Hz · Turbo</button>
+        </div>
+      </div>
+
